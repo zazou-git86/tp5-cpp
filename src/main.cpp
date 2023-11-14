@@ -1,6 +1,7 @@
 # include <iostream>
 # include "Comparator.h"
 int main (){
+    /*
     LessThan < double > infDouble ;
     double x = 1.0;
     double y = 2.0;
@@ -17,4 +18,6 @@ int main (){
     } else {
         std :: cout << a << " is not more than " << b << std :: endl ;
     }
+    */
+    
 }
