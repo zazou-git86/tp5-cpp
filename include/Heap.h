@@ -3,12 +3,12 @@
  * @author Noura Outlioua zazou
  */
 
- template<typename T, typename Comparator = GreaterThan>;
-
+template<typename T, typename Comparator >
 class Heap {
 public : 
     Heap(unsigned int capacity);
     ~Heap();
+    void printArray();
     bool isEmpty() const;
     bool isFull() const;
     T top() const;
@@ -21,8 +21,8 @@ private :
     unsigned int _capacity; //case réservée
 };
 
-template<typename T, typename Comparator = GreaterThan> 
-Heap<T>::Heap(unsigned int capacity){
+template<typename T, typename Comparator > 
+Heap<T,Comparator>::Heap(unsigned int capacity){
     _capacity = capacity;
     _size = 0; 
     if (capacity){
@@ -32,50 +32,58 @@ Heap<T>::Heap(unsigned int capacity){
     }
 }
 
-template<typename T, typename Comparator = GreaterThan>
-Heap<T>::~Heap(){
+template<typename T, typename Comparator >
+void Heap<T,Comparator>::printArray(){
+    for (unsigned int i = 0; i<_size; i++){
+        std::cout << _array[i]<<std::endl;
+    }
+}
+
+
+template<typename T, typename Comparator >
+Heap<T,Comparator>::~Heap(){
     delete[] _array;
 }
 
-template<typename T, typename Comparator = GreaterThan>
-bool Heap<T>::isFull(){
+template<typename T, typename Comparator >
+bool Heap<T,Comparator>::isFull() const{
     return(_size == _capacity);
 }
 
-template<typename T, typename Comparator = GreaterThan>
-bool Heap<T>::isEmpty(){
+template<typename T, typename Comparator >
+bool Heap<T,Comparator>::isEmpty() const{
     return (_size == 0);
 }
 
-template<typename T, typename Comparator = GreaterThan>
-T Heap<T>::top() const{
-    return _array[1];
+template<typename T, typename Comparator >
+T Heap<T,Comparator>::top() const{
+    return _array[0];
 }
 
-template<typename T, typename Comparator = GreaterThan>
-void Heap<T>::add(T x){
+template<typename T, typename Comparator>
+void Heap<T,Comparator>::add(T x){
     if (isEmpty()){
-        _array[1] = x;
+        _array[0] = x;
         _size++; 
     }else if (isFull()) {
         std::cout << "Full heap" << std::endl; 
         return;
     }else{
-        int index = _size+1
+        int index = _size;
         _array[index] = x;
         T tmp; 
         while (x > _array[(index)/2]){
             tmp = _array[index];
             _array[index] = _array[index/2];
-            array[index/2] = tmp;
+            _array[index/2] = tmp;
             index = index/2;
         }
         _size++;
     }
 }
 
-template<typename T, typename Comparator = GreaterThan>
-void Heap<T>::pop(){
+template<typename T, typename Comparator>
+void Heap<T,Comparator>::pop(){
     int index;
     T tmp;
     if (isEmpty()){
@@ -86,21 +94,21 @@ void Heap<T>::pop(){
         _size--;
     }
     else {
-        _array[1] = _array[size];
-        _array[size] = nullptr;
+        _array[1] = _array[_size];
+        //_array[_size] = 0;
         index = 1;
         while ((_array[index]<_array[2*index])||(_array[index]<_array[2*index+1])){
             //left son 
             if (_array[index]<_array[2*index]){
                 tmp = _array[index];
                 _array[index] = _array[2*index];
-                array[index*2] = tmp;
+                _array[index*2] = tmp;
                 index = index*2;
             }
             else {//right son
                 tmp = _array[index];
                 _array[index] = _array[2*index+1];
-                array[2*index+1] = tmp;
+                _array[2*index+1] = tmp;
                 index = 2*index+1;
             }
         }
