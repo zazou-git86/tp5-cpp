@@ -3,6 +3,8 @@
  * @author Noura Outlioua zazou
  */
 
+#include"Comparator.h"
+
 template<typename T, typename Comparator >
 class Heap {
 public : 
@@ -115,3 +117,20 @@ void Heap<T,Comparator>::pop(){
         _size--;
     }
 }
+template<typename T, typename Comparator>
+void heapSort (T* array, unsigned int capacity){
+    // heap construction 
+    Heap<T,Comparator> heapT(capacity);
+    //element extracted
+    for (int i =0; i<capacity; i++){
+        heapT.add(array[i]);
+    }
+    // array sorted
+    for (int i = 0; i<capacity; i++){
+        array[i] = heapT.top();
+        heapT.pop();
+    }
+}
+
+
+
